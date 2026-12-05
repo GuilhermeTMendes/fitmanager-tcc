@@ -10,7 +10,7 @@ async function lerResposta(resposta) {
     try {
         resultado = texto ? JSON.parse(texto) : {};
     } catch {
-        const detalhe = texto.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+        const detalhe = texto.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
         throw new Error(
             detalhe
                 ? "Resposta inválida do servidor (HTTP " + resposta.status + "): " + detalhe.slice(0, 300)
