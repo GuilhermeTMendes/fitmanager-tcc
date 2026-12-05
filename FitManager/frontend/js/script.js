@@ -1,6 +1,30 @@
 
 const API = "../backend/alunos.php";
 
+// Lê a resposta como texto primeiro para identificar erros de PHP
+// ou respostas HTML que não podem ser interpretadas como JSON.
+async function lerResposta(resposta) {
+    const texto = await resposta.text();
+    let resultado;
+
+    try {
+        resultado = texto ? JSON.parse(texto) : {};
+    } catch {
+        const detalhe = texto.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+        throw new Error(
+            detalhe
+                ? "Resposta inválida do servidor (HTTP " + resposta.status + "): " + detalhe.slice(0, 300)
+                : "O servidor retornou uma resposta vazia (HTTP " + resposta.status + ")."
+        );
+    }
+
+    if (!resposta.ok) {
+        throw new Error(resultado.erro || resultado.mensagem || "Erro HTTP " + resposta.status);
+    }
+
+    return resultado;
+}
+
 // ELEMENTOS DA PÁGINA
 const buttons = document.querySelectorAll("[data-page]");
 const pages = document.querySelectorAll(".page");
@@ -82,13 +106,13 @@ async function carregarAlunos() {
             throw new Error("Erro ao consultar alunos.");
         }
 
-        const alunos = await resposta.json();
+        const alunos = await lerResposta(resposta);
 
         mostrarAlunos(alunos);
 
     } catch (erro) {
         console.error(erro);
-        alert("Não foi possível carregar os alunos.");
+        alert("Não foi possível carregar os alunos: " + erro.message);
     }
 }
 
@@ -107,7 +131,7 @@ form.addEventListener("submit", async evento => {
             body: dados
         });
 
-        const resultado = await resposta.json();
+        const resultado = await lerResposta(resposta);
 
         if (!resposta.ok) {
             alert(resultado.erro || "Não foi possível cadastrar.");
@@ -121,7 +145,7 @@ form.addEventListener("submit", async evento => {
 
     } catch (erro) {
         console.error(erro);
-        alert("Erro ao conectar com o servidor.");
+        alert("Erro ao cadastrar aluno: " + erro.message);
     }
 });
 
@@ -160,7 +184,7 @@ async function editarAluno(aluno) {
             body: dados
         });
 
-        const resultado = await resposta.json();
+        const resultado = await lerResposta(resposta);
 
         if (!resposta.ok) {
             alert(resultado.erro || "Não foi possível editar o aluno.");
@@ -172,7 +196,7 @@ async function editarAluno(aluno) {
 
     } catch (erro) {
         console.error(erro);
-        alert("Erro ao editar aluno.");
+        alert("Erro ao editar aluno: " + erro.message);
     }
 }
 
@@ -197,7 +221,7 @@ async function excluirAluno(aluno) {
             body: dados
         });
 
-        const resultado = await resposta.json();
+        const resultado = await lerResposta(resposta);
 
         if (!resposta.ok) {
             alert(resultado.erro || "Não foi possível excluir o aluno.");
@@ -209,7 +233,7 @@ async function excluirAluno(aluno) {
 
     } catch (erro) {
         console.error(erro);
-        alert("Erro ao excluir aluno.");
+        alert("Erro ao excluir aluno: " + erro.message);
     }
 }
 
