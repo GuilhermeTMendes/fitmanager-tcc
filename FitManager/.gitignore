@@ -1,0 +1,16 @@
+# Configuração local do banco de dados (não publicar credenciais)
+backend/conexao.php
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Aplicativo Expo / React Native
+app/node_modules/
+app/.expo/
+app/dist/
+
+# Arquivos temporários
+*.log
+.DS_Store
