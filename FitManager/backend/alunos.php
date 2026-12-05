@@ -3,9 +3,9 @@
 
 header("Content-Type: application/json; charset=UTF-8");
 
-require_once __DIR__ . "/conexao.php";
-
 try {
+
+    require_once __DIR__ . "/conexao.php";
 
     $metodo = $_SERVER["REQUEST_METHOD"];
 
@@ -159,9 +159,9 @@ try {
     http_response_code(405);
     echo json_encode(["erro" => "Método não permitido."]);
 
-} catch (PDOException $erro) {
+} catch (Throwable $erro) {
 
-    if ($erro->getCode() === "23000") {
+    if ($erro instanceof PDOException && $erro->getCode() === "23000") {
         http_response_code(409);
         echo json_encode(["erro" => "Este e-mail já está cadastrado."]);
     } else {
