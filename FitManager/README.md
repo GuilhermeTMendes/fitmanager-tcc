@@ -1,91 +1,85 @@
-# 🏋️ FitManager — Sistema de Gerenciamento de Academias
+# FitManager — Sistema de Gerenciamento de Academias
 
-O **FitManager** é um projeto desenvolvido como Trabalho de Conclusão de Curso (TCC) do curso Técnico em Desenvolvimento de Sistemas da Proz Educação.
+O **FitManager** é o projeto de TCC do curso Técnico em Desenvolvimento de Sistemas da Proz Educação. A proposta é oferecer uma plataforma de gestão para academias, com painel administrativo web e aplicativo móvel para alunos.
 
-A proposta é desenvolver um sistema web para auxiliar no gerenciamento de academias, facilitando a organização de alunos, planos, mensalidades e treinos em uma única plataforma.
+## Objetivo
 
-## 📌 Sobre o Projeto
+Centralizar informações da academia, reduzindo controles manuais e facilitando o acompanhamento de alunos, planos, matrículas, pagamentos e treinos.
 
-Muitas academias ainda utilizam controles manuais ou ferramentas separadas para administrar suas informações. Isso pode dificultar o acompanhamento dos alunos, dos pagamentos e dos planos contratados.
+## Tecnologias
 
-O FitManager surge como uma proposta para centralizar essas informações e tornar a administração da academia mais organizada e prática.
-
-## 🎯 Objetivo
-
-Desenvolver um sistema web intuitivo e organizado que permita gerenciar as principais atividades administrativas de uma academia, facilitando o acesso às informações e o acompanhamento dos alunos.
-
-## 👥 Público-alvo
-
-- Proprietários de academias;
-- Administradores;
-- Recepcionistas;
-- Profissionais responsáveis pelo acompanhamento dos alunos.
-
-## ⚙️ Funcionalidades previstas
-
-- Cadastro, consulta, edição e exclusão de alunos;
-- Cadastro e gerenciamento de planos;
-- Controle de mensalidades e pagamentos;
-- Cadastro e acompanhamento de treinos;
-- Painel inicial com informações gerais da academia.
-
-## 💻 Tecnologias previstas
-
-| Tecnologia | Utilização |
+| Tecnologia | Aplicação |
 |---|---|
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização e layout |
-| JavaScript | Interatividade |
-| PHP | Processamento do sistema |
-| MySQL | Banco de dados |
-| Git e GitHub | Controle de versão e armazenamento do projeto |
+| HTML5, CSS3 e JavaScript | Painel web |
+| PHP e PDO | API e regras de negócio |
+| MySQL | Banco de dados relacional |
+| Expo e React Native | Aplicativo móvel planejado |
+| Mercado Pago | Provedor de pagamento escolhido para integração futura |
+| Git e GitHub | Versionamento |
 
-## 📁 Estrutura do Projeto
+## Estado atual do repositório
 
-```text
-FitManager/
-│
-├── README.md
-│
-├── docs/
-│   ├── requisitos.md
-│   ├── arquitetura.md
-│   ├── arquitetura.png
-│   ├── banco-der.md
-│   └── banco-der.png
-│
-├── prototipos/
-│   ├── tela-inicial.png
-│   ├── tela-cadastro.png
-│   └── tela-consulta.png
-│
-├── frontend/
-├── backend/
-└── app/
-```
+**Implementado no código:**
+- Interface inicial do painel administrativo.
+- Endpoint PHP de alunos com operações GET, POST, PUT e DELETE.
+- Validação básica no servidor e consultas preparadas com PDO.
+- Script SQL inicial com sete tabelas: alunos, planos, matrículas, pagamentos, treinos, exercícios e treino_exercicios.
 
-## 📚 Documentação
+**Ainda não implementado ou não integrado:**
+- CRUD de planos, matrículas, pagamentos e treinos.
+- Autenticação, recuperação de senha e perfis de acesso.
+- Integração de pagamentos com Mercado Pago.
+- Aplicativo Expo/React Native executável.
+- Publicação em servidor com HTTPS, monitoramento e backups.
 
-A documentação do projeto está organizada na pasta `docs/`, contendo:
+Os preços exibidos na tela de planos são exemplos ilustrativos, não ofertas comerciais configuradas.
 
-- Requisitos funcionais e não funcionais;
-- Arquitetura do sistema;
-- Diagrama Entidade-Relacionamento (DER).
+## Estrutura
 
-Os protótipos das telas estão disponíveis na pasta `prototipos/`.
+- `frontend/`: interface web.
+- `backend/`: API PHP e modelo de configuração local.
+- `database/`: script SQL.
+- `app/`: planejamento do aplicativo móvel.
+- `docs/`: arquitetura, requisitos e DER.
+- `prototipos/`: telas conceituais.
 
-## 🚧 Status do Projeto
+## Como executar localmente
 
-O FitManager encontra-se em fase de planejamento e estruturação, com documentação, diagramas e protótipos iniciais preparados.
+### Requisitos
 
-As funcionalidades serão desenvolvidas gradualmente durante as próximas etapas do TCC.
+- XAMPP com Apache, PHP e MySQL.
+- Navegador web.
 
-## 👨‍💻 Desenvolvedor
+### Instalação
 
-**Guilherme Tolentino Mendes**
+1. Baixe ou clone o repositório.
+2. Coloque a pasta `FitManager` em `C:\\xampp\\htdocs\\fitmanager\\`.
+3. Inicie Apache e MySQL no XAMPP.
+4. Abra o phpMyAdmin em `http://localhost/phpmyadmin/`.
+5. Importe `database/fitmanager.sql`.
+6. Na pasta `backend/`, copie `conexao.example.php` para `conexao.php`.
+7. Ajuste usuário e senha do MySQL no arquivo local `conexao.php`.
+8. Abra `http://localhost/fitmanager/FitManager/frontend/`.
 
-Curso: Técnico em Desenvolvimento de Sistemas  
-Instituição: Proz Educação  
-Professor: Luciano Rocha
+O arquivo `backend/conexao.php` contém credenciais locais e não deve ser enviado ao GitHub. O `.gitignore` da pasta `FitManager` já prevê essa exclusão.
 
----
+## Diagnóstico rápido da API
+
+Acesse `http://localhost/fitmanager/FitManager/backend/alunos.php`. A resposta esperada é um JSON (por exemplo, `[]` quando não há alunos). Se a resposta não for JSON, verifique a conexão local e o log de erros do Apache/PHP. Consulte também `frontend/README.md`.
+
+## Documentação
+
+- `docs/requisitos.md`: requisitos do sistema.
+- `docs/arquitetura.md`: arquitetura atual e arquitetura planejada.
+- `docs/banco-der.md`: modelo de dados.
+- `app/README.md`: escopo planejado do aplicativo.
+
+## Próxima evolução
+
+A prioridade é estabilizar e testar o CRUD de alunos no ambiente local. Depois, a implementação deve avançar para autenticação e API, planos e matrículas, pagamentos com Mercado Pago, treinos, aplicativo móvel, testes integrados e documentação final.
+
+## Desenvolvedor
+
+Guilherme Tolentino Mendes  
+Técnico em Desenvolvimento de Sistemas — Proz Educação  
+Turma 251BTTDS · Professor Luciano Rocha
