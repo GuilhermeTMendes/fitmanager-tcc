@@ -14,9 +14,9 @@ A entrega de apresentação utiliza uma arquitetura simples, executada no navega
 ## Módulos demonstrados
 
 - Visão geral: indicadores e resumo da unidade.
-- Alunos: cadastro, pesquisa, edição e exclusão.
+- Alunos: cadastro, pesquisa, edição, exclusão e classificação como ativo ou inativo.
 - Planos: apresentação de três opções e valores ilustrativos.
-- Mensalidades: histórico com dados fictícios e status de pagamento.
+- Mensalidades: registro de novos lançamentos, histórico demonstrativo, alteração de situação e forma de pagamento, além de resumo de valores recebidos e pendentes.
 - Treinos: exemplos de fichas e exercícios.
 
 ## Dados e limitações
