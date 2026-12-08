@@ -9,7 +9,7 @@ A entrega de apresentação utiliza uma arquitetura simples, executada no navega
 - **HTML5:** estrutura das páginas e formulários.
 - **CSS3:** identidade visual, componentes e adaptação a telas menores.
 - **JavaScript:** navegação, validação básica, renderização das listas e operações de cadastro.
-- **localStorage:** persistência local dos cadastros de alunos no navegador.
+- **localStorage:** persistência local dos cadastros de alunos e das alterações de mensalidades no navegador.
 
 ## Módulos demonstrados
 
