@@ -4,3 +4,10 @@
 .payment-control:focus{outline:2px solid var(--orange);outline-offset:2px}
 .status.late{background:#472b2a;color:#ff9b8f}
 @media(max-width:760px){.payment-control{min-width:108px}}
+
+/* Melhorias rápidas para a administração */
+.student-state{font-size:9px;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.student-state.active{background:#1c3b32;color:#69d8ae}
+.student-state.inactive{background:#3a3032;color:#e5a0a0}
+.payment-actions{margin-top:24px}
+@media(max-width:760px){.student-state{margin-left:52px}.payment-actions{align-items:flex-start;flex-direction:column}}
