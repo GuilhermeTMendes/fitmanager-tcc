@@ -1,45 +1,34 @@
-# Arquitetura do FitManager
+# Arquitetura do FitManager — versão demonstrativa
 
-## Arquitetura atual
+## Escopo desta versão
 
-A versão disponível no repositório possui três camadas:
+A entrega de apresentação utiliza uma arquitetura simples, executada no navegador:
 
-1. **Front-end web:** interface administrativa em HTML, CSS e JavaScript.
-2. **Back-end:** endpoint PHP para operações de cadastro, consulta, edição e exclusão de alunos.
-3. **Banco de dados:** MySQL, com tabelas para alunos, planos, matrículas, pagamentos e treinos.
+`Navegador → HTML5 + CSS3 + JavaScript → localStorage`
 
-Fluxo atual implementado para alunos:
+- **HTML5:** estrutura das páginas e formulários.
+- **CSS3:** identidade visual, componentes e adaptação a telas menores.
+- **JavaScript:** navegação, validação básica, renderização das listas e operações de cadastro.
+- **localStorage:** persistência local dos cadastros de alunos no navegador.
 
-`Navegador → frontend/js/script.js → backend/alunos.php → MySQL`
+## Módulos demonstrados
 
-O endpoint utiliza PDO e consultas preparadas. O arquivo de conexão com credenciais é local e não deve ser versionado.
+- Visão geral: indicadores e resumo da unidade.
+- Alunos: cadastro, pesquisa, edição e exclusão.
+- Planos: apresentação de três opções e valores ilustrativos.
+- Mensalidades: histórico com dados fictícios e status de pagamento.
+- Treinos: exemplos de fichas e exercícios.
 
-## Arquitetura planejada para o produto completo
+## Dados e limitações
 
-A evolução do FitManager prevê dois clientes conectados a uma API central:
+Os alunos cadastrados ficam armazenados no navegador utilizado. Esses dados não são enviados a um servidor e não são compartilhados com outros computadores ou navegadores.
 
-`Painel web (HTML/CSS/JS) ─┐`
+Planos, mensalidades e treinos são exemplos fictícios definidos no JavaScript. Não existe integração com MySQL, API externa, autenticação ou gateway de pagamento nesta versão.
 
-`Aplicativo (Expo/React Native) ─┼→ API PHP → MySQL`
+## Tecnologias das etapas anteriores
 
-`Mercado Pago → notificações/webhooks → API PHP`
+O repositório também preserva os materiais desenvolvidos anteriormente com PHP, PDO e MySQL, incluindo o endpoint inicial de alunos e o script SQL. Esses componentes não são utilizados pela demonstração web atual, que foi simplificada para reduzir dependências e permitir uma apresentação local previsível.
 
-- **Painel web:** gestão de alunos, planos, matrículas, pagamentos, treinos, equipe e relatórios.
-- **Aplicativo móvel:** acesso do aluno ao perfil, matrícula, pagamentos e treinos.
-- **API PHP:** autenticação, autorização, validação das regras de negócio e integração com serviços externos.
-- **MySQL:** armazenamento compartilhado dos dados.
-- **Mercado Pago:** processamento de pagamentos por meio de integração no servidor; notificações devem atualizar o status de forma validada.
+## Possibilidades de evolução
 
-## Segurança prevista
-
-- Senhas armazenadas com hash seguro.
-- Controle de acesso por perfil.
-- Validação no servidor e consultas preparadas.
-- HTTPS em ambiente publicado.
-- Segredos e tokens fora do repositório.
-- Validação de assinatura/autenticidade das notificações de pagamento.
-- Registro de eventos importantes e política de backup.
-
-## Estado de implementação
-
-A API de alunos e a estrutura inicial do banco estão no repositório. O aplicativo Expo, a autenticação, os demais módulos administrativos e a integração com Mercado Pago ainda precisam ser desenvolvidos e testados. Esta seção descreve a arquitetura-alvo, não funcionalidades já entregues.
+Uma versão futura poderá integrar uma API PHP, banco MySQL, autenticação, controle de acesso, módulos financeiros persistentes e serviços de pagamento. Esses itens não são apresentados como implementados nesta entrega.
