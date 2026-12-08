@@ -9,7 +9,7 @@ Demonstrar como uma academia pode organizar alunos, planos, mensalidades e ficha
 - Painel inicial com indicadores e resumo de atividades.
 - Cadastro, consulta, pesquisa, edição e exclusão de alunos.
 - Apresentação de três planos com valores ilustrativos.
-- Consulta de mensalidades fictícias e seus status.
+- Controle demonstrativo de mensalidades: alterar situação (paga, pendente ou atrasada) e forma de pagamento (PIX, dinheiro, cartão ou transferência).
 - Visualização de exemplos de fichas de treino.
 - Persistência dos cadastros de alunos no navegador por meio de `localStorage`.
 
@@ -22,7 +22,7 @@ HTML5, CSS3 e JavaScript. Não é necessário banco de dados, PHP ou API externa
 3. Cadastre, edite e exclua alunos na seção **Alunos**. Os dados ficam salvos no navegador utilizado.
 
 ## Importante sobre os dados
-Esta versão utiliza dados fictícios para planos, mensalidades e treinos. Os cadastros de alunos são salvos localmente no navegador. Não existe integração com banco de dados, autenticação, processamento de pagamentos ou API externa nesta versão. Portanto, trata-se de um protótipo funcional para fins acadêmicos, não de um sistema pronto para uso comercial.
+Esta versão utiliza dados fictícios para planos, mensalidades e treinos. Os cadastros de alunos e as alterações de mensalidades ficam salvos localmente no navegador. As mensalidades e valores são fictícios. Não existe integração com banco de dados, autenticação, processamento de pagamentos ou API externa nesta versão. Portanto, trata-se de um protótipo funcional para fins acadêmicos, não de um sistema pronto para uso comercial.
 
 Para reiniciar os alunos de demonstração, limpe os dados locais do site no navegador ou remova a chave `fitmanager_demo_students_v1` do armazenamento local.
 
