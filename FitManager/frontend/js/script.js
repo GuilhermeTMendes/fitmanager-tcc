@@ -1,241 +1,47 @@
-
-const API = "../backend/alunos.php";
-
-// Lê a resposta como texto primeiro para identificar erros de PHP
-// ou respostas HTML que não podem ser interpretadas como JSON.
-async function lerResposta(resposta) {
-    const texto = await resposta.text();
-    let resultado;
-
-    try {
-        resultado = texto ? JSON.parse(texto) : {};
-    } catch {
-        const detalhe = texto.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-        throw new Error(
-            detalhe
-                ? "Resposta inválida do servidor (HTTP " + resposta.status + "): " + detalhe.slice(0, 300)
-                : "O servidor retornou uma resposta vazia (HTTP " + resposta.status + ")."
-        );
-    }
-
-    if (!resposta.ok) {
-        throw new Error(resultado.erro || resultado.mensagem || "Erro HTTP " + resposta.status);
-    }
-
-    return resultado;
-}
-
-// ELEMENTOS DA PÁGINA
-const buttons = document.querySelectorAll("[data-page]");
-const pages = document.querySelectorAll(".page");
-const title = document.getElementById("title");
-
-const form = document.getElementById("form");
-const list = document.getElementById("list");
-const total = document.getElementById("total");
-const count = document.getElementById("count");
-
-const names = {
-    inicio: "Visão geral",
-    alunos: "Alunos",
-    planos: "Planos",
-    mensalidades: "Mensalidades",
-    treinos: "Treinos"
-};
-
-// NAVEGAÇÃO
-buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-        pages.forEach(page => {
-            page.classList.toggle("active", page.id === btn.dataset.page);
-        });
-
-        buttons.forEach(button => {
-            button.classList.toggle("selected", button === btn);
-        });
-
-        title.textContent = names[btn.dataset.page];
-
-        if (btn.dataset.page === "alunos") {
-            carregarAlunos();
-        }
-    });
-});
-
-// FUNÇÃO PARA MOSTRAR ALUNOS
-function mostrarAlunos(alunos) {
-    total.textContent = alunos.length;
-
-    count.textContent =
-        `${alunos.length} aluno(s) cadastrado(s) no banco de dados.`;
-
-    list.replaceChildren();
-
-    alunos.forEach(aluno => {
-        const item = document.createElement("article");
-        const info = document.createElement("span");
-        const botaoEditar = document.createElement("button");
-        const botaoExcluir = document.createElement("button");
-
-        info.textContent =
-            `${aluno.nome} — ${aluno.email} — ${aluno.telefone || "Sem telefone"}`;
-
-        // BOTÃO EDITAR
-        botaoEditar.textContent = "Editar";
-        botaoEditar.className = "primary";
-
-        botaoEditar.addEventListener("click", () => editarAluno(aluno));
-
-        // BOTÃO EXCLUIR
-        botaoExcluir.textContent = "Excluir";
-        botaoExcluir.className = "delete";
-
-        botaoExcluir.addEventListener("click", () => excluirAluno(aluno));
-
-        item.append(info, botaoEditar, botaoExcluir);
-        list.appendChild(item);
-    });
-}
-
-// LISTAR ALUNOS
-async function carregarAlunos() {
-    try {
-        const resposta = await fetch(API);
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao consultar alunos.");
-        }
-
-        const alunos = await lerResposta(resposta);
-
-        mostrarAlunos(alunos);
-
-    } catch (erro) {
-        console.error(erro);
-        alert("Não foi possível carregar os alunos: " + erro.message);
-    }
-}
-
-// CADASTRAR ALUNO
-form.addEventListener("submit", async evento => {
-    evento.preventDefault();
-
-    const dados = new URLSearchParams(new FormData(form));
-
-    try {
-        const resposta = await fetch(API, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: dados
-        });
-
-        const resultado = await lerResposta(resposta);
-
-        if (!resposta.ok) {
-            alert(resultado.erro || "Não foi possível cadastrar.");
-            return;
-        }
-
-        alert(resultado.mensagem);
-
-        form.reset();
-        await carregarAlunos();
-
-    } catch (erro) {
-        console.error(erro);
-        alert("Erro ao cadastrar aluno: " + erro.message);
-    }
-});
-
-// EDITAR ALUNO
-async function editarAluno(aluno) {
-    const nome = prompt("Nome completo:", aluno.nome);
-    if (nome === null) return;
-
-    const email = prompt("E-mail:", aluno.email);
-    if (email === null) return;
-
-    const telefone = prompt("Telefone:", aluno.telefone || "");
-    if (telefone === null) return;
-
-    const nascimento = prompt(
-        "Data de nascimento (AAAA-MM-DD):",
-        aluno.data_nascimento || ""
-    );
-
-    if (nascimento === null) return;
-
-    const dados = new URLSearchParams({
-        id: aluno.id_aluno,
-        nome: nome.trim(),
-        email: email.trim(),
-        telefone: telefone.trim(),
-        nascimento: nascimento.trim()
-    });
-
-    try {
-        const resposta = await fetch(API, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: dados
-        });
-
-        const resultado = await lerResposta(resposta);
-
-        if (!resposta.ok) {
-            alert(resultado.erro || "Não foi possível editar o aluno.");
-            return;
-        }
-
-        alert(resultado.mensagem);
-        await carregarAlunos();
-
-    } catch (erro) {
-        console.error(erro);
-        alert("Erro ao editar aluno: " + erro.message);
-    }
-}
-
-// EXCLUIR ALUNO
-async function excluirAluno(aluno) {
-    const confirmar = confirm(
-        `Deseja realmente excluir ${aluno.nome}?`
-    );
-
-    if (!confirmar) return;
-
-    const dados = new URLSearchParams({
-        id: aluno.id_aluno
-    });
-
-    try {
-        const resposta = await fetch(API, {
-            method: "DELETE",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: dados
-        });
-
-        const resultado = await lerResposta(resposta);
-
-        if (!resposta.ok) {
-            alert(resultado.erro || "Não foi possível excluir o aluno.");
-            return;
-        }
-
-        alert(resultado.mensagem);
-        await carregarAlunos();
-
-    } catch (erro) {
-        console.error(erro);
-        alert("Erro ao excluir aluno: " + erro.message);
-    }
-}
-
-// CARREGAR DADOS INICIAIS
-carregarAlunos();
+const STORAGE_KEY = "fitmanager_demo_students_v1";
+const initialStudents = [
+ {id:1,nome:"Ana Carolina Souza",email:"ana.souza@email.com",telefone:"(38) 99123-4567",plano:"Premium"},
+ {id:2,nome:"Lucas Ferreira",email:"lucas.ferreira@email.com",telefone:"(38) 99234-5678",plano:"Performance"},
+ {id:3,nome:"Mariana Oliveira",email:"mariana.oliveira@email.com",telefone:"(38) 99345-6789",plano:"Essencial"},
+ {id:4,nome:"Pedro Henrique Lima",email:"pedro.lima@email.com",telefone:"(38) 99456-7890",plano:"Performance"}
+];
+const plans = [
+ {name:"Essencial",price:79,description:"Para quem quer manter uma rotina ativa.",features:["Acesso à musculação","Área de cardio","Avaliação inicial"],symbol:"◈"},
+ {name:"Performance",price:119,description:"Mais recursos para evoluir nos treinos.",features:["Todos os benefícios Essencial","Aulas coletivas","Acompanhamento mensal"],symbol:"✦",featured:true},
+ {name:"Premium",price:159,description:"Uma experiência completa de academia.",features:["Todos os benefícios Performance","Avaliação física periódica","Acompanhamento prioritário"],symbol:"♛"}
+];
+const payments = [
+ {student:"Ana Carolina Souza",plan:"Premium",due:"05/12/2026",amount:159,status:"Paga"},
+ {student:"Lucas Ferreira",plan:"Performance",due:"08/12/2026",amount:119,status:"Em aberto"},
+ {student:"Mariana Oliveira",plan:"Essencial",due:"10/12/2026",amount:79,status:"Paga"},
+ {student:"Pedro Henrique Lima",plan:"Performance",due:"12/12/2026",amount:119,status:"Paga"}
+];
+const workouts = [
+ {name:"Treino A · Superiores",focus:"Peito, costas e braços",level:"Intermediário",days:"Segunda e quinta",items:["Supino máquina · 3 × 12","Puxada frontal · 3 × 12","Remada baixa · 3 × 12","Rosca direta · 3 × 10"]},
+ {name:"Treino B · Inferiores",focus:"Quadríceps e posterior",level:"Intermediário",days:"Terça e sexta",items:["Agachamento guiado · 3 × 12","Cadeira extensora · 3 × 12","Mesa flexora · 3 × 12","Elevação pélvica · 3 × 12"]},
+ {name:"Treino C · Condicionamento",focus:"Resistência e mobilidade",level:"Iniciante",days:"Quarta e sábado",items:["Esteira · 15 minutos","Bicicleta · 10 minutos","Prancha · 3 × 30s","Alongamento · 8 minutos"]}
+];
+let students = loadStudents();
+function loadStudents(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(saved)?saved:initialStudents.slice()}catch{return initialStudents.slice()}}
+function saveStudents(){localStorage.setItem(STORAGE_KEY,JSON.stringify(students))}
+const $ = (selector)=>document.querySelector(selector);
+const money = (value)=>value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const initials = (name)=>name.split(" ").filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase();
+const escapeHTML = (value)=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+function showToast(message){const toast=$("#toast");toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600)}
+function navigate(page){document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section.id===page));document.querySelectorAll("[data-page]").forEach(button=>button.classList.toggle("selected",button.dataset.page===page));const labels={inicio:["Visão geral","VISÃO GERAL"],alunos:["Alunos","ALUNOS"],planos:["Planos","PLANOS"],mensalidades:["Mensalidades","MENSALIDADES"],treinos:["Treinos","TREINOS"]};$("#title").textContent=labels[page][0];$("#crumb").textContent=labels[page][1];if(page==="inicio")renderDashboard();if(page==="alunos")renderStudents();if(page==="planos")renderPlans();if(page==="mensalidades")renderPayments();if(page==="treinos")renderWorkouts()}
+document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.go)));
+function renderDashboard(){const paid=payments.filter(p=>p.status==="Paga");const open=payments.filter(p=>p.status!=="Paga");const total=payments.reduce((sum,p)=>sum+p.amount,0);$("#stat-students").textContent=students.length;$("#stat-plans").textContent=plans.length;$("#stat-paid").textContent=paid.length;$("#stat-open").textContent=open.length;$("#finance-total").textContent=money(total);$("#finance-progress").style.width=(payments.length?paid.length/payments.length*100:0)+"%";$("#recent-students").innerHTML=students.slice(-4).reverse().map(student=>'<div class="recent-item"><div class="student-avatar">'+escapeHTML(initials(student.nome))+'</div><div><strong>'+escapeHTML(student.nome)+'</strong><small>'+escapeHTML(student.email)+'</small></div></div>').join("")||'<p class="muted">Nenhum aluno cadastrado.</p>'}
+function renderStudents(filter=""){const normalized=filter.trim().toLowerCase();const filtered=students.filter(s=>(s.nome+" "+s.email).toLowerCase().includes(normalized));$("#student-count").textContent=students.length+" cadastro(s)";$("#student-empty").hidden=filtered.length>0;$("#student-list").innerHTML=filtered.map(student=>'<article class="student-row"><div class="student-avatar">'+escapeHTML(initials(student.nome))+'</div><div class="student-info"><strong>'+escapeHTML(student.nome)+'</strong><small>'+escapeHTML(student.email)+' · '+escapeHTML(student.telefone||"Sem telefone")+'</small></div><span class="student-plan">'+escapeHTML(student.plano)+'</span><div class="row-actions"><button class="small-action" data-edit="'+student.id+'">Editar</button><button class="small-action delete" data-delete="'+student.id+'">Excluir</button></div></article>').join("");$("#student-list").querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editStudent(Number(button.dataset.edit))));$("#student-list").querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteStudent(Number(button.dataset.delete))))}
+function openForm(student){const form=$("#student-form");form.hidden=false;form.elements.id.value=student?.id||"";form.elements.nome.value=student?.nome||"";form.elements.email.value=student?.email||"";form.elements.telefone.value=student?.telefone||"";form.elements.plano.value=student?.plano||"Essencial";$("#form-title").textContent=student?"Editar cadastro":"Novo cadastro";form.scrollIntoView({behavior:"smooth",block:"center"});form.elements.nome.focus()}
+function closeForm(){$("#student-form").hidden=true;$("#student-form").reset()}
+function editStudent(id){const student=students.find(s=>s.id===id);if(student)openForm(student)}
+function deleteStudent(id){const student=students.find(s=>s.id===id);if(!student||!confirm("Deseja excluir "+student.nome+"?"))return;students=students.filter(s=>s.id!==id);saveStudents();renderStudents($("#student-search").value);renderDashboard();showToast("Aluno excluído com sucesso.")}
+$("#new-student").addEventListener("click",()=>openForm());$("#cancel-form").addEventListener("click",closeForm);$("#cancel-form-bottom").addEventListener("click",closeForm);$("#student-search").addEventListener("input",event=>renderStudents(event.target.value));
+$("#student-form").addEventListener("submit",event=>{event.preventDefault();const form=event.currentTarget;const data={nome:form.elements.nome.value.trim(),email:form.elements.email.value.trim(),telefone:form.elements.telefone.value.trim(),plano:form.elements.plano.value};if(!data.nome||!data.email){showToast("Preencha nome e e-mail.");return}const id=Number(form.elements.id.value);if(id){students=students.map(student=>student.id===id?{...student,...data}:student);showToast("Cadastro atualizado.")}else{students.push({id:Date.now(),...data});showToast("Aluno cadastrado com sucesso.")}saveStudents();closeForm();renderStudents($("#student-search").value);renderDashboard()});
+function renderPlans(){$("#plan-list").innerHTML=plans.map(plan=>'<article class="plan-card '+(plan.featured?"featured":"")+'"><div class="plan-symbol">'+plan.symbol+'</div><h3>'+plan.name+'</h3><div class="plan-price">'+money(plan.price)+'<small> / mês</small></div><p>'+plan.description+'</p><ul>'+plan.features.map(feature=>"<li>"+feature+"</li>").join("")+'</ul>'+(plan.featured?'<span class="mini-badge">MAIS ESCOLHIDO</span>':"")+'</article>').join("")}
+function renderPayments(){const paid=payments.filter(p=>p.status==="Paga");const total=payments.reduce((sum,p)=>sum+p.amount,0);$("#payment-paid").textContent=paid.length;$("#payment-open").textContent=payments.length-paid.length;$("#payment-total").textContent=money(total);$("#payment-list").innerHTML=payments.map(p=>'<tr><td>'+escapeHTML(p.student)+'</td><td>'+escapeHTML(p.plan)+'</td><td>'+p.due+'</td><td>'+money(p.amount)+'</td><td><span class="status '+(p.status==="Paga"?"paid":"open")+'">'+p.status+'</span></td></tr>').join("")}
+function renderWorkouts(){$("#workout-list").innerHTML=workouts.map(workout=>'<article class="workout-card"><div class="workout-icon">⌁</div><h3>'+workout.name+'</h3><p>'+workout.focus+'</p><div class="workout-meta">'+workout.level+' · '+workout.days+'</div><div class="exercise-list">'+workout.items.map(item=>"• "+item).join("<br>")+'</div></article>').join("")}
+$("#today").textContent=new Intl.DateTimeFormat("pt-BR",{dateStyle:"long"}).format(new Date());
+renderDashboard();renderStudents();
