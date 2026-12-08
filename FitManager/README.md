@@ -9,7 +9,7 @@ Demonstrar como uma academia pode organizar alunos, planos, mensalidades e ficha
 - Painel inicial com indicadores e resumo de atividades.
 - Cadastro, consulta, pesquisa, edição e exclusão de alunos.
 - Apresentação de três planos com valores ilustrativos.
-- Controle demonstrativo de mensalidades: alterar situação (paga, pendente ou atrasada) e forma de pagamento (PIX, dinheiro, cartão ou transferência).
+- Cadastro de alunos com situação ativa ou inativa, além de pesquisa, edição e exclusão.\n- Gestão demonstrativa de mensalidades: registrar novos lançamentos, alterar situação (paga, pendente ou atrasada) e forma de pagamento (PIX, dinheiro, cartão ou transferência).\n- Resumo financeiro com valores recebidos e pendentes.
 - Visualização de exemplos de fichas de treino.
 - Persistência dos cadastros de alunos no navegador por meio de `localStorage`.
 
