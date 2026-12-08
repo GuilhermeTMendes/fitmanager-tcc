@@ -1,44 +1,29 @@
 # FitManager — Sistema de Gerenciamento de Academias
 
-Projeto de Trabalho de Conclusão de Curso (TCC) do curso Técnico em Desenvolvimento de Sistemas da Proz Educação.
+Projeto de TCC do curso Técnico em Desenvolvimento de Sistemas da Proz Educação.
 
-O objetivo é desenvolver uma solução de gestão para academias, composta por painel administrativo web e aplicativo móvel para alunos, compartilhando informações por meio de uma API central.
+## Versão de apresentação
 
-## Tecnologias
+O repositório está preparado para uma **demonstração web acadêmica** do FitManager. O foco desta entrega é o painel administrativo, sem aplicativo móvel e sem dependência de banco de dados ou serviços externos para executar a demonstração.
 
-- **Painel web:** HTML5, CSS3 e JavaScript.
-- **Back-end/API:** PHP com PDO.
-- **Banco de dados:** MySQL.
-- **Aplicativo móvel planejado:** Expo e React Native.
-- **Pagamentos planejados:** Mercado Pago.
-- **Versionamento:** Git e GitHub.
+A interface está em `FitManager/frontend/` e oferece:
+- Dashboard com indicadores demonstrativos.
+- Cadastro, pesquisa, edição e exclusão de alunos.
+- Consulta de planos.
+- Histórico demonstrativo de mensalidades.
+- Exemplos de fichas de treino.
 
-## Funcionalidades presentes no código
+Os registros de alunos ficam salvos no navegador por `localStorage`. Planos, mensalidades e treinos usam dados fictícios. Não há autenticação, API ativa ou processamento real de pagamentos nesta versão.
 
-- Interface administrativa inicial.
-- CRUD de alunos por API PHP (listar, cadastrar, editar e excluir).
-- Validação básica no servidor e consultas preparadas.
-- Banco de dados inicial com sete tabelas relacionadas.
+## Como executar
 
-## Funcionalidades planejadas
+Abra `FitManager/frontend/index.html` no navegador ou utilize o Live Server do VS Code. Consulte o [guia do projeto](FitManager/README.md).
 
-- Gestão de planos, matrículas e mensalidades.
-- Integração de pagamentos com Mercado Pago.
-- Gestão de treinos e exercícios.
-- Autenticação e perfis de acesso.
-- Aplicativo móvel integrado ao painel web.
-- Relatórios, notificações e publicação em ambiente seguro.
+## Tecnologias da demonstração
 
-As funcionalidades planejadas não devem ser consideradas prontas até serem implementadas e testadas.
+HTML5, CSS3 e JavaScript. PHP/MySQL permanecem no repositório como parte dos materiais das etapas anteriores, mas não são necessários para executar esta versão demonstrativa.
 
-## Estrutura
+## Projeto acadêmico
 
-O código principal está na pasta [`FitManager/`](FitManager/README.md). Nela estão os diretórios `frontend`, `backend`, `database`, `docs`, `prototipos` e `app`.
-
-## Executar localmente
-
-Consulte o guia completo em [`FitManager/README.md`](FitManager/README.md). O ambiente atual de desenvolvimento utiliza XAMPP, Apache, PHP e MySQL.
-
-## Desenvolvedor
-
-Guilherme Tolentino Mendes — Proz Educação, turma 251BTTDS.
+Guilherme Tolentino Mendes  
+Proz Educação · Turma 251BTTDS · Professor Luciano Rocha
