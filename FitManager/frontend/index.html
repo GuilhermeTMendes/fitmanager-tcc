@@ -36,6 +36,7 @@
       <button class="nav-link" data-page="planos"><span>◇</span> Planos</button>
       <button class="nav-link" data-page="mensalidades"><span>▤</span> Mensalidades</button>
       <button class="nav-link" data-page="treinos"><span>⌁</span> Treinos</button>
+      <button class="nav-link" data-page="administradores"><span>♙</span> Administradores</button>
     </nav>
     <div class="sidebar-bottom"><div class="avatar">GM</div><div><strong>Administrador</strong><small>Unidade principal</small></div><span class="online-dot"></span></div>
   </aside>
@@ -61,6 +62,21 @@
     <section id="planos" class="page"><div class="section-heading"><div><span class="eyebrow">OPÇÕES DE MATRÍCULA</span><h2>Planos</h2><p class="muted">Conheça as opções de assinatura da unidade.</p></div><span class="mini-badge">Valores demonstrativos</span></div><div id="plan-list" class="plan-grid"></div></section>
     <section id="mensalidades" class="page"><div class="section-heading"><div><span class="eyebrow">CONTROLE FINANCEIRO</span><h2>Mensalidades</h2><p class="muted">Acompanhe a situação dos pagamentos cadastrados.</p></div><span class="mini-badge">Dados fictícios</span></div><div class="section-heading payment-actions"><div><span class="eyebrow">LANÇAMENTOS</span><p class="muted">Registre uma nova mensalidade para a demonstração.</p></div><button class="button button-primary" id="new-payment">＋ Nova mensalidade</button></div><form id="payment-form" class="panel form-panel" hidden><div class="panel-heading"><div><span class="eyebrow">NOVO LANÇAMENTO</span><h3>Registrar mensalidade</h3></div><button type="button" class="icon-button" id="cancel-payment" aria-label="Fechar">×</button></div><div class="form-grid"><label>Aluno<select name="student" id="payment-student" required></select></label><label>Plano<select name="plan"><option>Essencial</option><option>Performance</option><option>Premium</option></select></label><label>Valor (R$)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="119,00"></label><label>Vencimento<input name="due" type="date" required></label><label>Forma de pagamento<select name="method"><option>PIX</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência</option></select></label><label>Situação<select name="status"><option>Pendente</option><option>Paga</option><option>Atrasada</option></select></label></div><div class="form-actions"><button type="button" class="button button-outline" id="cancel-payment-bottom">Cancelar</button><button class="button button-primary" type="submit">Salvar mensalidade</button></div></form><div class="stats-grid compact-stats"><article class="stat-card"><span>Pagamentos recebidos</span><strong id="payment-paid">0</strong></article><article class="stat-card"><span>Pagamentos em aberto</span><strong id="payment-open">0</strong></article><article class="stat-card"><span>Total recebido</span><strong id="payment-total">R$ 0</strong></article><article class="stat-card"><span>Valor pendente</span><strong id="payment-pending">R$ 0</strong></article></div><div class="panel table-panel"><div class="panel-heading"><h3>Histórico de mensalidades</h3><span class="muted">Exemplo para apresentação</span></div><div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Plano</th><th>Vencimento</th><th>Valor</th><th>Forma de pagamento</th><th>Situação</th><th>Atualizar</th></tr></thead><tbody id="payment-list"></tbody></table></div></div></section>
     <section id="treinos" class="page"><div class="section-heading"><div><span class="eyebrow">ACOMPANHAMENTO FÍSICO</span><h2>Treinos</h2><p class="muted">Exemplos de fichas de treinamento cadastradas.</p></div><span class="mini-badge">Dados fictícios</span></div><div id="workout-list" class="workout-grid"></div></section>
+    <section id="administradores" class="page">
+      <div class="section-heading"><div><span class="eyebrow">CONTROLE DE ACESSO</span><h2>Administradores</h2><p class="muted">Crie contas de acesso e remova administradores que não precisam mais acessar o painel.</p></div></div>
+      <form id="admin-form" class="panel form-panel">
+        <div class="panel-heading"><div><span class="eyebrow">NOVO ACESSO</span><h3>Criar conta de administrador</h3></div></div>
+        <div class="form-grid">
+          <label>Nome<input name="name" required maxlength="70" placeholder="Nome do administrador"></label>
+          <label>E-mail<input name="email" type="email" required maxlength="120" placeholder="admin@academia.com"></label>
+          <label>Senha<input name="password" type="password" required minlength="6" maxlength="80" placeholder="Mínimo de 6 caracteres"></label>
+          <label>Confirmar senha<input name="confirmPassword" type="password" required minlength="6" maxlength="80" placeholder="Digite a senha novamente"></label>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">＋ Criar administrador</button></div>
+      </form>
+      <div class="panel table-panel admin-list-panel"><div class="panel-heading"><h3>Contas cadastradas</h3><span class="muted" id="admin-count"></span></div><div class="table-wrap"><table><thead><tr><th>Administrador</th><th>E-mail</th><th>Conta atual</th><th>Ação</th></tr></thead><tbody id="admin-list"></tbody></table></div></div>
+      <p class="admin-notice">Atenção: esta é uma demonstração acadêmica. As contas ficam salvas somente neste navegador e não possuem autenticação segura para uso real.</p>
+    </section>
     <footer><span>© 2026 FitManager</span><span>Projeto acadêmico · Versão demonstrativa</span></footer>
   </main>
 </div>
