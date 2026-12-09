@@ -44,3 +44,11 @@ A versão web inclui uma tela de login demonstrativa antes do painel administrat
 - **Senha:** `fitmanager123`
 
 O acesso é validado no próprio navegador e serve somente para apresentação acadêmica. Não é autenticação segura para uso real ou comercial; não utilize dados ou senhas pessoais.
+
+
+## Gerenciamento de administradores
+Depois de entrar no painel, abra **Administradores** no menu lateral para criar novas contas (nome, e-mail e senha) ou excluir contas existentes. A conta conectada e a última conta restante não podem ser excluídas. Os acessos são armazenados no navegador, apenas para demonstração.
+
+Conta inicial: `admin@fitmanager.com` · Senha: `fitmanager123`.
+
+**Limitação:** as senhas ficam armazenadas no `localStorage` desta versão demonstrativa. Não utilize este mecanismo em um sistema real ou com dados pessoais.
