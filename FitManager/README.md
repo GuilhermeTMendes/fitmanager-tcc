@@ -36,3 +36,11 @@ Para reiniciar os alunos de demonstração, limpe os dados locais do site no nav
 Proz Educação · Técnico em Desenvolvimento de Sistemas  
 Turma 251BTTDS · Professor Luciano Rocha  
 Desenvolvedor: Guilherme Tolentino Mendes
+## Acesso demonstrativo
+
+A versão web inclui uma tela de login demonstrativa antes do painel administrativo.
+
+- **E-mail:** `admin@fitmanager.com`
+- **Senha:** `fitmanager123`
+
+O acesso é validado no próprio navegador e serve somente para apresentação acadêmica. Não é autenticação segura para uso real ou comercial; não utilize dados ou senhas pessoais.
