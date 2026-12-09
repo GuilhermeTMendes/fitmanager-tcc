@@ -1,10 +1,3 @@
-const DEMO_EMAIL="admin@fitmanager.com";
-const DEMO_PASSWORD="fitmanager123";
-function showApp(){ $("#login-screen").hidden=true; $("#app-shell").hidden=false; }
-function showLogin(){ $("#app-shell").hidden=true; $("#login-screen").hidden=false; sessionStorage.removeItem("fitmanager_demo_session"); }
-$("#login-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;const valid=f.elements.email.value.trim().toLowerCase()===DEMO_EMAIL&&f.elements.password.value===DEMO_PASSWORD;if(!valid){$("#login-error").hidden=false;f.elements.password.focus();return;}$("#login-error").hidden=true;sessionStorage.setItem("fitmanager_demo_session","active");f.reset();showApp();showToast("Login realizado com sucesso.");});
-$("#logout-button").addEventListener("click",()=>{showLogin();showToast("Você saiu do painel.");});
-if(sessionStorage.getItem("fitmanager_demo_session")==="active")showApp();else{$("#login-screen").hidden=false;$("#app-shell").hidden=true;}
 const STORAGE_KEY="fitmanager_demo_students_v1";
 const PAYMENT_KEY="fitmanager_demo_payments_v1";
 const initialStudents=[
@@ -26,6 +19,14 @@ const workouts=[
 {name:"Treino B · Inferiores",focus:"Quadríceps e posterior",level:"Intermediário",days:"Terça e sexta",items:["Agachamento guiado · 3 × 12","Cadeira extensora · 3 × 12","Mesa flexora · 3 × 12","Elevação pélvica · 3 × 12"]},
 {name:"Treino C · Condicionamento",focus:"Resistência e mobilidade",level:"Iniciante",days:"Quarta e sábado",items:["Esteira · 15 minutos","Bicicleta · 10 minutos","Prancha · 3 × 30s","Alongamento · 8 minutos"]}];
 const $=s=>document.querySelector(s);
+const DEMO_EMAIL="admin@fitmanager.com";
+const DEMO_PASSWORD="fitmanager123";
+function showApp(){ $("#login-screen").hidden=true; $("#app-shell").hidden=false; }
+function showLogin(){ $("#app-shell").hidden=true; $("#login-screen").hidden=false; sessionStorage.removeItem("fitmanager_demo_session"); }
+$("#login-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;const valid=f.elements.email.value.trim().toLowerCase()===DEMO_EMAIL&&f.elements.password.value===DEMO_PASSWORD;if(!valid){$("#login-error").hidden=false;f.elements.password.focus();return;}$("#login-error").hidden=true;sessionStorage.setItem("fitmanager_demo_session","active");f.reset();showApp();showToast("Login realizado com sucesso.");});
+$("#logout-button").addEventListener("click",()=>{showLogin();showToast("Você saiu do painel.");});
+if(sessionStorage.getItem("fitmanager_demo_session")==="active")showApp();else{$("#login-screen").hidden=false;$("#app-shell").hidden=true;}
+
 const money=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const initials=n=>n.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("").toUpperCase();
 const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
