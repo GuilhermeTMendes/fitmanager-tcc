@@ -12,7 +12,21 @@
   <script defer src="js/script.js"></script>
 </head>
 <body>
-<div class="app-shell">
+<section id="login-screen" class="login-screen">
+  <form id="login-form" class="login-card">
+    <div class="login-brand"><span class="brand-mark">F</span><span>fit<span class="brand-light">manager</span><small>GESTÃO DE ACADEMIAS</small></span></div>
+    <span class="eyebrow">ÁREA ADMINISTRATIVA</span>
+    <h1>Bem-vindo de volta!</h1>
+    <p class="login-subtitle">Entre para acessar o painel da sua academia.</p>
+    <label>E-mail<input name="email" type="email" autocomplete="username" placeholder="admin@fitmanager.com" required></label>
+    <label>Senha<input name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required></label>
+    <p id="login-error" class="login-error" role="alert" hidden>E-mail ou senha incorretos. Confira os dados e tente novamente.</p>
+    <button class="button button-primary login-submit" type="submit">Entrar no FitManager <span>→</span></button>
+    <div class="login-demo"><strong>Acesso para demonstração</strong><span>E-mail: admin@fitmanager.com</span><span>Senha: fitmanager123</span></div>
+    <small class="login-foot">FitManager · Gestão inteligente para academias</small>
+  </form>
+</section>
+<div class="app-shell" id="app-shell" hidden>
   <aside class="sidebar">
     <a class="brand" href="#" data-page="inicio"><span class="brand-mark">F</span><span>fit<span class="brand-light">manager</span><small>GESTÃO DE ACADEMIAS</small></span></a>
     <div class="side-label">MENU PRINCIPAL</div>
