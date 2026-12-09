@@ -19,13 +19,17 @@ const workouts=[
 {name:"Treino B · Inferiores",focus:"Quadríceps e posterior",level:"Intermediário",days:"Terça e sexta",items:["Agachamento guiado · 3 × 12","Cadeira extensora · 3 × 12","Mesa flexora · 3 × 12","Elevação pélvica · 3 × 12"]},
 {name:"Treino C · Condicionamento",focus:"Resistência e mobilidade",level:"Iniciante",days:"Quarta e sábado",items:["Esteira · 15 minutos","Bicicleta · 10 minutos","Prancha · 3 × 30s","Alongamento · 8 minutos"]}];
 const $=s=>document.querySelector(s);
-const DEMO_EMAIL="admin@fitmanager.com";
-const DEMO_PASSWORD="fitmanager123";
+const ADMIN_KEY="fitmanager_demo_admins_v1";
+const DEFAULT_ADMIN={id:1,name:"Administrador principal",email:"admin@fitmanager.com",password:"fitmanager123"};
+function loadAdmins(){try{const saved=JSON.parse(localStorage.getItem(ADMIN_KEY));if(Array.isArray(saved)&&saved.length)return saved;}catch{}localStorage.setItem(ADMIN_KEY,JSON.stringify([DEFAULT_ADMIN]));return [{...DEFAULT_ADMIN}];}
+let admins=loadAdmins();
+let currentAdminEmail=sessionStorage.getItem("fitmanager_demo_admin")||"";
+function saveAdmins(){localStorage.setItem(ADMIN_KEY,JSON.stringify(admins));}
 function showApp(){ $("#login-screen").hidden=true; $("#app-shell").hidden=false; }
-function showLogin(){ $("#app-shell").hidden=true; $("#login-screen").hidden=false; sessionStorage.removeItem("fitmanager_demo_session"); }
-$("#login-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;const valid=f.elements.email.value.trim().toLowerCase()===DEMO_EMAIL&&f.elements.password.value===DEMO_PASSWORD;if(!valid){$("#login-error").hidden=false;f.elements.password.focus();return;}$("#login-error").hidden=true;sessionStorage.setItem("fitmanager_demo_session","active");f.reset();showApp();showToast("Login realizado com sucesso.");});
+function showLogin(){ $("#app-shell").hidden=true; $("#login-screen").hidden=false; sessionStorage.removeItem("fitmanager_demo_session");sessionStorage.removeItem("fitmanager_demo_admin");currentAdminEmail=""; }
+$("#login-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget,email=f.elements.email.value.trim().toLowerCase(),password=f.elements.password.value;const account=admins.find(a=>a.email.toLowerCase()===email&&a.password===password);if(!account){$("#login-error").hidden=false;f.elements.password.focus();return;}currentAdminEmail=account.email;sessionStorage.setItem("fitmanager_demo_admin",currentAdminEmail);sessionStorage.setItem("fitmanager_demo_session","active");$("#login-error").hidden=true;f.reset();showApp();showToast("Login realizado com sucesso.");});
 $("#logout-button").addEventListener("click",()=>{showLogin();showToast("Você saiu do painel.");});
-if(sessionStorage.getItem("fitmanager_demo_session")==="active")showApp();else{$("#login-screen").hidden=false;$("#app-shell").hidden=true;}
+if(sessionStorage.getItem("fitmanager_demo_session")==="active"&&admins.some(a=>a.email===currentAdminEmail))showApp();else{$("#login-screen").hidden=false;$("#app-shell").hidden=true;}
 
 const money=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const initials=n=>n.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("").toUpperCase();
@@ -36,7 +40,7 @@ let payments=load(PAYMENT_KEY,initialPayments);
 function saveStudents(){localStorage.setItem(STORAGE_KEY,JSON.stringify(students))}
 function savePayments(){localStorage.setItem(PAYMENT_KEY,JSON.stringify(payments))}
 function showToast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
-function navigate(page){document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("selected",b.dataset.page===page));const labels={inicio:["Visão geral","VISÃO GERAL"],alunos:["Alunos","ALUNOS"],planos:["Planos","PLANOS"],mensalidades:["Mensalidades","MENSALIDADES"],treinos:["Treinos","TREINOS"]};$("#title").textContent=labels[page][0];$("#crumb").textContent=labels[page][1];({inicio:renderDashboard,alunos:renderStudents,planos:renderPlans,mensalidades:renderPayments,treinos:renderWorkouts}[page]||(()=>{}))()}
+function navigate(page){document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("selected",b.dataset.page===page));const labels={inicio:["Visão geral","VISÃO GERAL"],alunos:["Alunos","ALUNOS"],planos:["Planos","PLANOS"],mensalidades:["Mensalidades","MENSALIDADES"],treinos:["Treinos","TREINOS"],administradores:["Administradores","ADMINISTRADORES"]};$("#title").textContent=labels[page][0];$("#crumb").textContent=labels[page][1];({inicio:renderDashboard,alunos:renderStudents,planos:renderPlans,mensalidades:renderPayments,treinos:renderWorkouts,administradores:renderAdmins}[page]||(()=>{}))()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
 function renderDashboard(){const paid=payments.filter(p=>p.status==="Paga"),open=payments.filter(p=>p.status!=="Paga"),received=paid.reduce((s,p)=>s+Number(p.amount),0);$("#stat-students").textContent=students.filter(s=>(s.situacao||"Ativo")==="Ativo").length;$("#stat-plans").textContent=plans.length;$("#stat-paid").textContent=paid.length;$("#stat-open").textContent=open.length;$("#finance-total").textContent=money(received);$("#finance-progress").style.width=(payments.length?paid.length/payments.length*100:0)+"%";$("#recent-students").innerHTML=students.slice(-4).reverse().map(s=>'<div class="recent-item"><div class="student-avatar">'+escapeHTML(initials(s.nome))+'</div><div><strong>'+escapeHTML(s.nome)+'</strong><small>'+escapeHTML(s.email)+'</small></div></div>').join("")||'<p class="muted">Nenhum aluno cadastrado.</p>'}
@@ -52,6 +56,27 @@ function renderPayments(){const paid=payments.filter(p=>p.status==="Paga"),open=
 function openPaymentForm(){const f=$("#payment-form"),sel=$("#payment-student");sel.innerHTML=students.map(s=>'<option>'+escapeHTML(s.nome)+'</option>').join("");if(!students.length){showToast("Cadastre um aluno antes de lançar uma mensalidade.");return}f.hidden=false;f.elements.due.value=new Date().toISOString().slice(0,10);f.scrollIntoView({behavior:"smooth",block:"center"})}
 function closePaymentForm(){$("#payment-form").hidden=true;$("#payment-form").reset()}
 $("#new-payment").addEventListener("click",openPaymentForm);$("#cancel-payment").addEventListener("click",closePaymentForm);$("#cancel-payment-bottom").addEventListener("click",closePaymentForm);$("#payment-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;const due=f.elements.due.value.split("-").reverse().join("/");payments.push({id:Date.now(),student:f.elements.student.value,plan:f.elements.plan.value,due,amount:Number(f.elements.amount.value),method:f.elements.method.value,status:f.elements.status.value});savePayments();closePaymentForm();renderPayments();renderDashboard();showToast("Mensalidade registrada com sucesso.")});
+
+function renderAdmins(){
+  $("#admin-count").textContent=admins.length+" conta(s)";
+  $("#admin-list").innerHTML=admins.map(a=>'<tr><td>'+escapeHTML(a.name)+'</td><td>'+escapeHTML(a.email)+'</td><td>'+(a.email===currentAdminEmail?'<span class="status paid">Conectado</span>':'—')+'</td><td>'+(a.email===currentAdminEmail?'<span class="muted">Conta em uso</span>':'<button class="small-action delete" data-remove-admin="'+a.id+'">Excluir</button>')+'</td></tr>').join("");
+  $("#admin-list").querySelectorAll("[data-remove-admin]").forEach(b=>b.addEventListener("click",()=>removeAdmin(Number(b.dataset.removeAdmin))));
+}
+function removeAdmin(id){
+  const account=admins.find(a=>a.id===id);if(!account)return;
+  if(admins.length<=1){showToast("Não é possível excluir o último administrador.");return;}
+  if(account.email===currentAdminEmail){showToast("Não é possível excluir a conta que está em uso.");return;}
+  if(!confirm("Deseja excluir o acesso de "+account.name+" ("+account.email+")?"))return;
+  admins=admins.filter(a=>a.id!==id);saveAdmins();renderAdmins();showToast("Conta de administrador excluída.");
+}
+$("#admin-form").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.currentTarget,name=f.elements.name.value.trim(),email=f.elements.email.value.trim().toLowerCase(),password=f.elements.password.value,confirmPassword=f.elements.confirmPassword.value;
+  if(password.length<6){showToast("A senha precisa ter pelo menos 6 caracteres.");return;}
+  if(password!==confirmPassword){showToast("As senhas não coincidem.");f.elements.confirmPassword.focus();return;}
+  if(admins.some(a=>a.email.toLowerCase()===email)){showToast("Já existe uma conta com esse e-mail.");f.elements.email.focus();return;}
+  admins.push({id:Date.now(),name,email,password});saveAdmins();f.reset();renderAdmins();showToast("Novo administrador criado com sucesso.");
+});
+
 function renderWorkouts(){$("#workout-list").innerHTML=workouts.map(w=>'<article class="workout-card"><div class="workout-icon">⌁</div><h3>'+w.name+'</h3><p>'+w.focus+'</p><div class="workout-meta">'+w.level+' · '+w.days+'</div><div class="exercise-list">'+w.items.map(x=>"• "+x).join("<br>")+'</div></article>').join("")}
 $("#today").textContent=new Intl.DateTimeFormat("pt-BR",{dateStyle:"long"}).format(new Date());
 renderDashboard();renderStudents();
