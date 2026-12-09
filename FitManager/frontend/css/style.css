@@ -32,3 +32,6 @@
 .logout-button{background:transparent;border:1px solid #465568;color:#c8d2df;border-radius:7px;padding:8px 11px;font-size:10px;font-weight:700}
 .logout-button:hover{border-color:var(--orange);color:white}
 @media(max-width:480px){.login-card{padding:27px 22px}}
+
+/* Gerenciamento demonstrativo de contas administrativas */
+.admin-list-panel{margin-top:18px}.admin-list-panel .panel-heading{padding:0 20px}.admin-notice{color:var(--muted);font-size:11px;line-height:1.6;margin:14px 2px}#admin-form .form-grid{margin-top:4px}
